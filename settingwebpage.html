@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Bites | College Cafe</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #fff8f0;
+            color: #333;
+        }
+
+        header {
+            background-color: #402619;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 6%;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #ffc078;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 12px;
+        }
+
+        nav a:hover {
+            color: orange;
+        }
+
+        .hero {
+            background: linear-gradient(
+                rgba(0,0,0,0.6),
+                rgba(0,0,0,0.6)),
+                url('https://1drv.ms/i/c/727F4D3BC492C5D7/IQCHKapT-TzgRoFxzy0H9MmzAX3v852Zyt0aNCDkC8WOHVc?e=5sroCA');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            margin: 10px;
+            color: white;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        .btn {
+            background-color: #e68a32;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #b85d15;
+        }
+
+        section {
+            padding: 35px 6%;
+            scroll-margin-top: 100px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #6b3e26;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .card {
+            background-color: white;
+            width: 280px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px #00000020;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 6px 15px #00000030;
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .details {
+            padding: 18px;
+        }
+
+        .details h3 {
+            margin-top: 0;
+        }
+
+        .details p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .price {
+            color: green;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .offers {
+            background-color: #f3dfc7;
+        }
+
+        .offer-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .offer-box {
+            background-color: white;
+            border-left: 5px solid #e68a32;
+            padding: 20px;
+            width: 300px;
+            border-radius: 5px;
+        }
+
+        .about {
+            text-align: center;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .reservation {
+            background-color: #f3dfc7;
+        }
+
+        form {
+            max-width: 500px;
+            margin: auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #00000015;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 6px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: 2px solid #e68a32;
+        }
+
+        form button {
+            width: 100%;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .contact {
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        footer {
+            background-color: #402619;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer a {
+            color: #ffc078;
+            text-decoration: none;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                text-align: center;
+                line-height: 2;
+            }
+
+            nav a {
+                margin: 6px;
+            }
+
+            .hero {
+                height: 350px;
+            }
+
+            .hero h2 {
+                font-size: 30px;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Campus Bites</h1>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#offers">Offers</a>
+            <a href="#about">About</a>
+            <a href="#reservation">Reservation</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <div class="hero" id="home">
+        <h2>Good Food. Great Moments.</h2>
+        <p>Your favourite hangout spot inside the campus.</p>
+        <a href="#menu" class="btn">Explore Menu</a>
+    </div>
+
+    <section id="menu">
+
+        <h2>Our Popular Menu</h2>
+        <p class="subtitle">
+            Freshly prepared food at student-friendly prices
+        </p>
+
+        <div class="menu">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd" alt="Burger">
+                <div class="details">
+                    <h3>Classic Burger</h3>
+                    <p>Fresh vegetables, crispy patty and special sauce.</p>
+                    <span class="price">₹79</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002" alt="Pizza">
+                <div class="details">
+                    <h3>Cheese Pizza</h3>
+                    <p>Delicious pizza loaded with cheese and toppings.</p>
+                    <span class="price">₹149</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735" alt="Cold Coffee">
+                <div class="details">
+                    <h3>Cold Coffee</h3>
+                    <p>Refreshing chilled coffee with creamy flavour.</p>
+                    <span class="price">₹89</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877" alt="French Fries">
+                <div class="details">
+                    <h3>French Fries</h3>
+                    <p>Crispy golden fries served with tomato ketchup.</p>
+                    <span class="price">₹69</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af" alt="Sandwich">
+                <div class="details">
+                    <h3>Grilled Sandwich</h3>
+                    <p>Grilled bread filled with vegetables and cheese.</p>
+                    <span class="price">₹99</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601" alt="Pasta">
+                <div class="details">
+                    <h3>Special Pasta</h3>
+                    <p>Delicious pasta prepared with herbs and sauce.</p>
+                    <span class="price">₹129</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="offers" id="offers">
+
+        <h2>Special Student Offers</h2>
+
+        <div class="offer-container">
+
+            <div class="offer-box">
+                <h3>Student Combo</h3>
+                <p>Burger + Fries + Cold Coffee</p>
+                <strong>Only ₹199</strong>
+            </div>
+
+            <div class="offer-box">
+                <h3>Pizza Party</h3>
+                <p>2 Cheese Pizzas + 2 Cold Coffees</p>
+                <strong>Only ₹399</strong>
+            </div>
+
+            <div class="offer-box">
+                <h3>Monday Special</h3>
+                <p>Show your college ID card.</p>
+                <strong>Get 15% Discount</strong>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="about" id="about">
+
+        <h2>About Campus Bites</h2>
+
+        <p>
+            Campus Bites is a college cafe created especially
+            for students who enjoy delicious food and spending
+            quality time with their friends.
+        </p>
+
+        <p>
+            We provide freshly prepared meals, affordable prices
+            and a comfortable environment where students can
+            relax after their lectures.
+        </p>
+
+    </section>
+
+    <section class="reservation" id="reservation">
+
+        <h2>Reserve Your Table</h2>
+        <p class="subtitle">Plan your next hangout with friends.</p>
+
+        <form>
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name"
+                   placeholder="Enter your name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <label for="date">Reservation Date</label>
+            <input type="date" id="date" required>
+
+            <label for="time">Reservation Time</label>
+            <input type="time" id="time" required>
+
+            <label for="guests">Number of Guests</label>
+
+            <select id="guests" required>
+                <option value="">Select guests</option>
+                <option>1 Person</option>
+                <option>2 People</option>
+                <option>3 People</option>
+                <option>4 People</option>
+                <option>5 or More</option>
+            </select>
+
+            <label for="message">Special Request</label>
+
+            <textarea id="message" rows="3"
+                      placeholder="Any special request?"></textarea>
+
+            <button type="submit" class="btn">
+                Submit Reservation
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="contact" id="contact">
+
+        <h2>Contact Us</h2>
+
+        <p><b>Location:</b> Chitkara Campus, Punjab</p>
+        <p><b>Email:</b> campusbites@gmail.com</p>
+        <p><b>Opening Hours:</b> 9:00 AM - 10:00 PM</p>
+        <p>Monday to Saturday</p>
+
+    </section>
+
+    <footer>
+
+        <p>&copy; 2026 Campus Bites. All Rights Reserved.</p>
+        <p>Designed by Karanjot Singh Banga</p>
+        <a href="#home">Back to Top ↑</a>
+
+    </footer>
+
+</body>
+</html>
